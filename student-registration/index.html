@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Registration Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- Background Orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="badge">
+        <span class="dot"></span>
+        Enrollments Open
+      </div>
+      <h1>Student Registration</h1>
+      <p>Join thousands of students building their future. Fill the form below to get started.</p>
+    </div>
+  </header>
+
+  <!-- Progress Steps -->
+  <div class="steps-bar">
+    <div class="step active" data-step="1">
+      <div class="step-circle">1</div>
+      <span>Personal Info</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step" data-step="2">
+      <div class="step-circle">2</div>
+      <span>Academic</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step" data-step="3">
+      <div class="step-circle">3</div>
+      <span>About You</span>
+    </div>
+  </div>
+
+  <!-- Main Form -->
+  <main>
+    <form id="regForm" novalidate>
+
+      <!-- ── SECTION 1: Personal Info ── -->
+      <div class="form-section active" id="section-1">
+        <div class="section-head">
+          <div class="section-icon">👤</div>
+          <div>
+            <h2>Personal Information</h2>
+            <p>Let us know who you are</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="fullName">Full Name <span class="req">*</span></label>
+            <div class="input-wrap">
+              <span class="input-icon">✦</span>
+              <input type="text" id="fullName" placeholder="e.g. Tayyba Khalid" autocomplete="name"/>
+            </div>
+            <span class="err-msg" id="err-fullName"></span>
+          </div>
+
+          <div class="field">
+            <label for="email">Email Address <span class="req">*</span></label>
+            <div class="input-wrap">
+              <span class="input-icon">@</span>
+              <input type="email" id="email" placeholder="you@example.com" autocomplete="email"/>
+            </div>
+            <span class="err-msg" id="err-email"></span>
+          </div>
+
+          <div class="field">
+            <label for="password">Password <span class="req">*</span></label>
+            <div class="input-wrap">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="password" placeholder="Min 8 characters"/>
+              <button type="button" class="toggle-pw" onclick="togglePw('password', this)">Show</button>
+            </div>
+            <div class="strength-track">
+              <div class="strength-fill" id="strength-fill"></div>
+            </div>
+            <span class="strength-label" id="strength-label"></span>
+            <span class="err-msg" id="err-password"></span>
+          </div>
+
+          <div class="field">
+            <label for="confirmPassword">Confirm Password <span class="req">*</span></label>
+            <div class="input-wrap">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="confirmPassword" placeholder="Re-enter password"/>
+              <button type="button" class="toggle-pw" onclick="togglePw('confirmPassword', this)">Show</button>
+            </div>
+            <span class="err-msg" id="err-confirmPassword"></span>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone Number <span class="req">*</span></label>
+            <div class="input-wrap">
+              <span class="input-icon">📞</span>
+              <input type="tel" id="phone" placeholder="+92 3XX XXXXXXX" autocomplete="tel"/>
+            </div>
+            <span class="err-msg" id="err-phone"></span>
+          </div>
+
+          <div class="field">
+            <label>Gender <span class="req">*</span></label>
+            <div class="radio-group" id="gender-group">
+              <label class="radio-pill">
+                <input type="radio" name="gender" value="Male"/>
+                <span>Male</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="gender" value="Female"/>
+                <span>Female</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="gender" value="Other"/>
+                <span>Other</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="gender" value="Prefer not to say"/>
+                <span>Prefer not to say</span>
+              </label>
+            </div>
+            <span class="err-msg" id="err-gender"></span>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-next" onclick="goToSection(2)">Next Step →</button>
+        </div>
+      </div>
+
+      <!-- ── SECTION 2: Academic ── -->
+      <div class="form-section" id="section-2">
+        <div class="section-head">
+          <div class="section-icon">📚</div>
+          <div>
+            <h2>Academic Details</h2>
+            <p>Choose your course and interests</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="course">Course Selection <span class="req">*</span></label>
+          <div class="input-wrap select-wrap">
+            <span class="input-icon">🎓</span>
+            <select id="course">
+              <option value="">— Select a course —</option>
+              <option>Web Development</option>
+              <option>Data Science</option>
+              <option>Artificial Intelligence</option>
+              <option>Cybersecurity</option>
+              <option>Mobile App Development</option>
+              <option>Cloud Computing</option>
+              <option>UI/UX Design</option>
+              <option>Digital Marketing</option>
+            </select>
+            <span class="select-arrow">▾</span>
+          </div>
+          <span class="err-msg" id="err-course"></span>
+        </div>
+
+        <div class="field" style="margin-top:1.75rem">
+          <label>Hobbies <span class="req">*</span> <span class="hint-text">— Select at least one</span></label>
+          <div class="checkbox-group" id="hobbies-group">
+            <label class="check-pill"><input type="checkbox" value="Reading"/><span>📖 Reading</span></label>
+            <label class="check-pill"><input type="checkbox" value="Gaming"/><span>🎮 Gaming</span></label>
+            <label class="check-pill"><input type="checkbox" value="Coding"/><span>💻 Coding</span></label>
+            <label class="check-pill"><input type="checkbox" value="Designing"/><span>🎨 Designing</span></label>
+            <label class="check-pill"><input type="checkbox" value="Traveling"/><span>✈️ Traveling</span></label>
+            <label class="check-pill"><input type="checkbox" value="Sports"/><span>⚽ Sports</span></label>
+            <label class="check-pill"><input type="checkbox" value="Music"/><span>🎵 Music</span></label>
+            <label class="check-pill"><input type="checkbox" value="Photography"/><span>📷 Photography</span></label>
+          </div>
+          <span class="err-msg" id="err-hobbies"></span>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-back" onclick="goToSection(1)">← Back</button>
+          <button type="button" class="btn-next" onclick="goToSection(3)">Next Step →</button>
+        </div>
+      </div>
+
+      <!-- ── SECTION 3: About ── -->
+      <div class="form-section" id="section-3">
+        <div class="section-head">
+          <div class="section-icon">✍️</div>
+          <div>
+            <h2>About Yourself</h2>
+            <p>Tell us your story and goals</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="message">Message / About Yourself <span class="req">*</span></label>
+          <textarea id="message" placeholder="Tell us about yourself — your background, goals, why you chose this course, and what you hope to achieve…" rows="7"></textarea>
+          <div class="char-count"><span id="char-count">0</span> / 500</div>
+          <span class="err-msg" id="err-message"></span>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-back" onclick="goToSection(2)">← Back</button>
+          <button type="submit" class="btn-submit">
+            <span>Complete Registration</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+
+    </form>
+  </main>
+
+  <!-- Submissions -->
+  <section id="submissions-panel" style="display:none">
+    <div class="submissions-inner">
+      <div class="sub-header">
+        <h3>Registered Students</h3>
+        <div class="count-badge" id="count-badge">0 enrolled</div>
+      </div>
+      <div id="submissions-list"></div>
+    </div>
+  </section>
+
+  <!-- Toast -->
+  <div id="toast">
+    <span class="toast-icon">✓</span>
+    Registration Successful!
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
